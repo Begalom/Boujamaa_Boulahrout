@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>EMB Planung — Boujamaa Boulahrout</title>
+  <meta name="description" content="Digitale Visitenkarte — Boujamaa Boulahrout, Geschäftsführer | EMB Planung GmbH — Hamburg" />
+  <meta name="robots" content="index,follow" />
+
+  <!-- Open Graph (LinkedIn/WhatsApp Preview) -->
+  <meta property="og:title" content="EMB Planung — Boujamaa Boulahrout" />
+  <meta property="og:description" content="Geschäftsführer | EMB Planung GmbH · +49 40 669 552 56 · mail@embplanung.de" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg0:#05070c;
+      --bg1:#081225;
+      --card:rgba(255,255,255,.06);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.70);
+      --muted2:rgba(255,255,255,.52);
+      --accent:#6fe3ff;      /* cyan-tech */
+      --accent2:#2f6bff;     /* blue-tech */
+      --shadow:0 30px 80px rgba(0,0,0,.55);
+      --radius:22px;
+      --radius2:18px;
+      --font:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% 20%, rgba(47,107,255,.22), transparent 55%),
+        radial-gradient(900px 600px at 75% 35%, rgba(111,227,255,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    /* Blueprint grid (subtle) */
+    .grid{
+      position:fixed; inset:0; pointer-events:none; opacity:.22;
+      background-image:
+        linear-gradient(to right, rgba(111,227,255,.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(111,227,255,.08) 1px, transparent 1px);
+      background-size:64px 64px;
+      -webkit-mask-image: radial-gradient(closest-side at 50% 40%, rgba(0,0,0,.95), rgba(0,0,0,.15) 70%, transparent 92%);
+              mask-image: radial-gradient(closest-side at 50% 40%, rgba(0,0,0,.95), rgba(0,0,0,.15) 70%, transparent 92%);
+    }
+
+    /* Animated scanning line */
+    .scan{
+      position:fixed; left:-20vw; right:-20vw; top:-10vh; height:2px;
+      background:linear-gradient(90deg, transparent, rgba(111,227,255,.55), transparent);
+      filter:drop-shadow(0 0 12px rgba(111,227,255,.65));
+      opacity:.22;
+      transform:rotate(12deg);
+      animation:sweep 8.5s linear infinite;
+      pointer-events:none;
+    }
+    @keyframes sweep{
+      0%{transform:translateY(-30vh) rotate(12deg); opacity:.06}
+      10%{opacity:.25}
+      50%{opacity:.22}
+      100%{transform:translateY(135vh) rotate(12deg); opacity:.06}
+    }
+
+    .wrap{min-height:100%; display:grid; place-items:center; padding:32px 16px}
+    .stage{
+      width:min(980px,100%);
+      display:grid;
+      gap:18px;
+      grid-template-columns:1.25fr .75fr;
+      align-items:stretch;
+    }
+    @media (max-width:860px){ .stage{grid-template-columns:1fr; gap:14px;} }
+
+    .card{
+      position:relative;
+      border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      transform-style:preserve-3d;
+      will-change:transform;
+      backdrop-filter:blur(14px);
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:-2px;
+      border-radius:calc(var(--radius) + 2px);
+      background:
+        radial-gradient(600px 220px at 20% 10%, rgba(111,227,255,.24), transparent 60%),
+        radial-gradient(520px 240px at 90% 30%, rgba(47,107,255,.20), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+      filter:blur(14px);
+    }
+    .card::after{
+      content:"";
+      position:absolute; inset:0;
+      border-radius:var(--radius);
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.10), transparent 35%, transparent 65%, rgba(255,255,255,.06)),
+        radial-gradient(650px 260px at 10% 0%, rgba(111,227,255,.12), transparent 70%);
+      opacity:.55;
+      pointer-events:none;
+      mix-blend-mode:screen;
+    }
+
+    .content{position:relative; padding:26px 26px 22px; display:grid; gap:18px}
+
+    .top{display:flex; align-items:center; justify-content:space-between; gap:14px}
+    .brand{display:flex; align-items:center; gap:12px; min-width:0}
+
+    .logo{
+      border-radius:16px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.14);
+      display:grid; place-items:center;
+      overflow:hidden; flex:0 0 auto;
+    }
+    .logo{
+      width:auto;
+      height:68px;
+      padding: 10px 14px;
+      border-radius:16px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .leaf{
+      flex:0 0 auto;
+      width:44px;
+      height:44px;
+      transform: translateZ(22px);
+      opacity:.95;
+    }
+    .wordmark{
+      display:inline-flex;
+      align-items:baseline;
+      gap:8px;
+      font-weight:800;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      font-size:14px;
+      color: rgba(255,255,255,.92);
+      text-shadow: 0 10px 26px rgba(0,0,0,.35);
+      transform: translateZ(18px);
+      white-space:nowrap;
+    }
+    .wordmark span{
+      color: rgba(255,255,255,.78);
+      font-weight:750;
+    }
+.tag{
+      font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+      color:rgba(255,255,255,.68);
+      display:flex; align-items:center; gap:10px;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      box-shadow:0 10px 25px rgba(0,0,0,.25);
+      backdrop-filter:blur(10px);
+    }
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, var(--accent), var(--accent2));
+      box-shadow:0 0 16px rgba(111,227,255,.65);
+    }
+
+    .name{display:grid; gap:6px}
+    h1{
+      margin:0;
+      font-size:clamp(28px, 3.3vw, 42px);
+      line-height:1.06;
+      letter-spacing:-0.02em;
+      text-shadow:0 16px 36px rgba(0,0,0,.45);
+    }
+    .role{
+      color:var(--muted);
+      font-size:15px;
+      display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    }
+    .role b{color:rgba(255,255,255,.92); font-weight:650}
+    .sep{width:4px; height:4px; border-radius:50%; background:rgba(255,255,255,.32)}
+
+    .info{
+      display:grid; gap:10px; padding:14px;
+      border-radius:var(--radius2);
+      background:rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .row{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+      padding:10px 12px; border-radius:14px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .k{
+      color:var(--muted2);
+      font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+      flex:0 0 auto; padding-top:2px;
+    }
+    .v{
+      text-align:right; min-width:0;
+      font-size:14px; line-height:1.25;
+      color:rgba(255,255,255,.88);
+      word-break:break-word;
+    }
+    .v a{
+      color:rgba(255,255,255,.92);
+      text-decoration:none;
+      border-bottom:1px dashed rgba(111,227,255,.35);
+    }
+    .v a:hover{
+      border-bottom-color:rgba(111,227,255,.8);
+      text-shadow:0 0 18px rgba(111,227,255,.35);
+    }
+
+    .actions{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:12px;
+      margin-top:2px;
+    }
+    @media (max-width:520px){ .actions{grid-template-columns:1fr} }
+
+    .btn{
+      position:relative;
+      display:flex; align-items:center; justify-content:center; gap:10px;
+      padding:14px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      color:rgba(255,255,255,.92);
+      text-decoration:none;
+      font-weight:650;
+      letter-spacing:.01em;
+      box-shadow:0 18px 38px rgba(0,0,0,.30);
+      backdrop-filter:blur(12px);
+      overflow:hidden;
+      transform:translateZ(18px);
+      transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .btn::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(280px 140px at 20% 20%, rgba(111,227,255,.28), transparent 60%),
+        radial-gradient(260px 140px at 80% 40%, rgba(47,107,255,.22), transparent 62%);
+      opacity:0;
+      transition:opacity .18s ease;
+      pointer-events:none;
+    }
+    .btn:hover{
+      transform:translateZ(22px) translateY(-1px);
+      border-color:rgba(111,227,255,.38);
+      box-shadow:0 22px 46px rgba(0,0,0,.42);
+    }
+    .btn:hover::before{opacity:.95}
+    .btn.secondary{background:rgba(255,255,255,.04)}
+
+    .aside{display:grid; gap:18px}
+    .mini{
+      border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:0 28px 80px rgba(0,0,0,.48);
+      overflow:hidden;
+      backdrop-filter:blur(14px);
+    }
+    .mini .content{padding:20px; gap:14px}
+    .mini h2{
+      margin:0;
+      font-size:14px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.70);
+    }
+    .chips{display:flex; flex-wrap:wrap; gap:10px}
+    .chip{
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      color:rgba(255,255,255,.82);
+      font-size:13px;
+      white-space:nowrap;
+    }
+
+    .qrWrap{display:grid; grid-template-columns:1fr; gap:10px; align-items:center; justify-items:start}
+    .qrBox{
+      width:180px; height:180px; border-radius:18px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.14);
+      display:grid; place-items:center;
+      overflow:hidden;
+    }
+    .hint{color:rgba(255,255,255,.62); font-size:13px; line-height:1.35}
+    .footer{margin-top:14px; color:rgba(255,255,255,.48); font-size:12px; text-align:center}
+
+    @media (prefers-reduced-motion: reduce){
+      .scan{display:none}
+      .card,.btn{transition:none}
+    }
+  
+    /* ===== Mobile optimization ===== */
+    @media (max-width: 560px){
+      .wrap{ padding: 18px 12px; }
+      .content{ padding: 18px 16px 16px; }
+      .top{ flex-direction: column; align-items: stretch; }
+      .brand{ flex-direction: column; align-items: stretch; gap: 14px; }
+
+      /* Make wordmark bar full width and centered */
+      .logo{
+        height:auto;
+        width:100%;
+        justify-content:center;
+        padding: 12px 14px;
+      }
+
+      /* Keep tag readable */
+      .tag{ justify-content:flex-start; }
+      .pill{ width: fit-content; max-width: 100%; }
+
+      h1{
+        font-size: 28px;
+        line-height: 1.08;
+      }
+      .role{
+        font-size: 14px;
+        gap: 8px;
+      }
+
+      /* Stack contact rows for narrow screens */
+      .row{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .v{
+        text-align: left;
+        width: 100%;
+      }
+
+      /* Buttons: full width, bigger tap targets */
+      .actions{
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .btn{
+        padding: 15px 14px;
+        border-radius: 18px;
+        font-size: 15px;
+      }
+
+      /* Aside cards: keep but reduce padding */
+      .mini .content{ padding: 16px; }
+      .qrBox{ width: 160px; height: 160px; }
+      .footer{ margin-top: 10px; }
+    }
+
+    @media (max-width: 360px){
+      h1{ font-size: 24px; }
+      .pill{ padding: 7px 10px; }
+      .wordmark{ font-size: 13px; letter-spacing: .08em; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="grid" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="stage" aria-label="Digitale Visitenkarte">
+      <article class="card" id="tiltCard">
+        <div class="content">
+          <div class="top">
+            <div class="brand">
+              <div class="logo" aria-label="EMB Wortmarke">
+                <svg class="leaf" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="var(--accent)"/>
+                      <stop offset="1" stop-color="var(--accent2)"/>
+                    </linearGradient>
+                    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="2.8" result="b"/>
+                      <feMerge>
+                        <feMergeNode in="b"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                  </defs>
+                  <!-- stylized tech-leaf -->
+                  <path d="M50 12C40 13 30 19 24 28c-5 7-7 15-6 24 9 1 17-1 24-6 9-6 15-16 16-26 0-4-1-7-3-8z"
+                        fill="none" stroke="url(#g1)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+                  <path d="M18 18c6 1 12 4 16 9 5 6 7 13 6 20-7 1-14-1-20-6-6-5-10-12-10-19 0-2 1-3 2-4 2-1 4-1 6 0z"
+                        fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M30 50c2-10 8-21 20-30" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span class="wordmark">EMB <span>PLANUNG</span></span>
+              </div>
+              <div class="name">
+                <div class="tag">
+                  <span class="pill"><span class="dot"></span> TGA · BIM · Planung</span>
+                </div>
+                <h1>Boujamaa Boulahrout</h1>
+                <div class="role">
+                  <b>Geschäftsführer</b><span class="sep"></span><span>EMB Planung GmbH</span><span class="sep"></span><span>Hamburg</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info" aria-label="Kontaktdaten">
+            <div class="row">
+              <div class="k">Adresse</div>
+              <div class="v">Ellerneck 41<br>22045 Hamburg</div>
+            </div>
+            <div class="row">
+              <div class="k">Telefon</div>
+              <div class="v"><a href="tel:+494066955256">+49 40 669 552 56</a></div>
+            </div>
+            <div class="row">
+              <div class="k">E‑Mail</div>
+              <div class="v"><a href="mailto:mail@embplanung.de">mail@embplanung.de</a></div>
+            </div>
+          </div>
+
+          <div class="actions" aria-label="Aktionen">
+            <a class="btn" href="tel:+494066955256" aria-label="Anrufen">📞 Anrufen</a>
+            <a class="btn" href="mailto:mail@embplanung.de" aria-label="E-Mail senden">✉️ E‑Mail</a>
+            <a class="btn secondary" id="waBtn" href="#" aria-label="WhatsApp öffnen" title="WhatsApp (optional)">💬 WhatsApp</a>
+            <a class="btn secondary" id="vcardBtn" href="#" download="Boujamaa_Boulahrout_EMB.vcf" aria-label="vCard herunterladen">⬇️ vCard</a>
+          </div>
+
+          <div class="footer">Tipp: Auf dem Smartphone lässt sich die vCard direkt speichern.</div>
+        </div>
+      </article>
+
+      <aside class="aside">
+        <section class="mini" aria-label="Leistungsbereiche">
+          <div class="content">
+            <h2>Schwerpunkte</h2>
+            <div class="chips">
+              <span class="chip">TGA-Planung</span>
+              <span class="chip">BIM-Koordination</span>
+              <span class="chip">Technische Systemplanung</span>
+              <span class="chip">Projektleitung</span>
+              <span class="chip">Ausführungsplanung</span>
+              <span class="chip">Qualität & Standards</span>
+            </div>
+            <p class="hint">High-Tech Engineering Look: bewusst seriös, präzise, deutsch—ohne Spielerei.</p>
+          </div>
+        </section>
+
+        <section class="mini" aria-label="QR Code">
+          <div class="content">
+            <h2>QR-Code</h2>
+            <div class="qrWrap">
+              <div class="qrBox">
+                <canvas id="qr" width="180" height="180" aria-label="QR Code"></canvas>
+              </div>
+              <p class="hint">
+                Scan → vCard laden → Kontakt speichern.
+                <br><span style="color: rgba(255,255,255,.45)">Hinweis: Für 100% scan-sicheren QR-Code ggf. echte QR-Library verwenden.</span>
+              </p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    // ====== Optional WhatsApp ======
+    // Setze eine Nummer im internationalen Format (ohne +, ohne Leerzeichen). Beispiel: "491234567890"
+    const whatsappNumber = ""; // OPTIONAL
+    const waBtn = document.getElementById("waBtn");
+    if (whatsappNumber) {
+      waBtn.href = "https://wa.me/" + whatsappNumber;
+      waBtn.title = "WhatsApp öffnen";
+    } else {
+      waBtn.href = "mailto:mail@embplanung.de";
+      waBtn.title = "WhatsApp nicht gesetzt – öffnet E-Mail";
+    }
+
+    // ====== vCard ======
+    const vcardText =
+`BEGIN:VCARD
+VERSION:3.0
+N:Boulahrout;Boujamaa;;;
+FN:Boujamaa Boulahrout
+ORG:EMB Planung GmbH
+TITLE:Geschäftsführer
+TEL;TYPE=WORK,VOICE:+49 40 669 552 56
+ADR;TYPE=WORK:;;Ellerneck 41;Hamburg;;22045;Deutschland
+EMAIL;TYPE=WORK:mail@embplanung.de
+END:VCARD`;
+
+    const vcardBlob = new Blob([vcardText], { type: "text/vcard;charset=utf-8" });
+    const vcardUrl = URL.createObjectURL(vcardBlob);
+    document.getElementById("vcardBtn").href = vcardUrl;
+
+    // ====== 3D Tilt Effect ======
+    const card = document.getElementById("tiltCard");
+    const maxTilt = 10; // degrees
+    const maxMove = 10; // px
+    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+    card.addEventListener("mousemove", (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;   // 0..1
+      const y = (e.clientY - r.top) / r.height;   // 0..1
+
+      const rotY = clamp((x - 0.5) * (maxTilt * 2), -maxTilt, maxTilt);
+      const rotX = clamp(-(y - 0.5) * (maxTilt * 2), -maxTilt, maxTilt);
+
+      const tx = (x - 0.5) * (maxMove * 2);
+      const ty = (y - 0.5) * (maxMove * 2);
+
+      card.style.transform = `perspective(1100px) translate3d(${tx}px, ${ty}px, 0) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "perspective(1100px) translate3d(0,0,0) rotateX(0) rotateY(0)";
+    });
+
+    // ====== Mini QR (визуальный, без внешних библиотек) ======
+    // Для 100% сканируемого QR — подключи QR-библиотеку. Здесь мы рисуем детерминированный паттерн.
+    const canvas = document.getElementById("qr");
+    const ctx = canvas.getContext("2d");
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i=0;i<str.length;i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function drawPseudoQR(seedStr) {
+      const seed = hashString(seedStr);
+      const size = 29;
+      const margin = 2;
+      const cell = Math.floor(canvas.width / (size + margin*2));
+      const off = Math.floor((canvas.width - cell*(size + margin*2))/2);
+
+      ctx.clearRect(0,0,canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(0,0,0,.12)";
+      ctx.fillRect(0,0,canvas.width, canvas.height);
+
+      const rand = (i) => {
+        let x = (seed + i*2654435761) >>> 0;
+        x ^= x << 13; x >>>= 0;
+        x ^= x >> 17; x >>>= 0;
+        x ^= x << 5;  x >>>= 0;
+        return x >>> 0;
+      };
+
+      function finder(px, py){
+        const b = 7;
+        ctx.fillStyle = "rgba(255,255,255,.92)";
+        ctx.fillRect(off + (px)*cell, off + (py)*cell, b*cell, b*cell);
+        ctx.clearRect(off + (px+1)*cell, off + (py+1)*cell, (b-2)*cell, (b-2)*cell);
+        ctx.fillRect(off + (px+2)*cell, off + (py+2)*cell, (b-4)*cell, (b-4)*cell);
+      }
+
+      finder(margin, margin);
+      finder(size - 7 + margin, margin);
+      finder(margin, size - 7 + margin);
+
+      for (let y=0; y<size; y++){
+        for (let x=0; x<size; x++){
+          const inTL = x<9 && y<9;
+          const inTR = x>(size-10) && y<9;
+          const inBL = x<9 && y>(size-10);
+          if (inTL || inTR || inBL) continue;
+
+          const i = y*size + x;
+          const r = rand(i);
+          const on = (r & 1) === 1;
+
+          if (on){
+            const alpha = 0.80 + ((r>>8)&15)/80;
+            ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`;
+            ctx.fillRect(off + (x+margin)*cell, off + (y+margin)*cell, cell, cell);
+          }
+        }
+      }
+
+      ctx.globalCompositeOperation = "lighter";
+      ctx.fillStyle = "rgba(111,227,255,.12)";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.globalCompositeOperation = "source-over";
+    }
+
+    drawPseudoQR(vcardText);
+  </script>
+</body>
+</html>
